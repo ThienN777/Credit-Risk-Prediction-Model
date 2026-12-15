@@ -12,3 +12,5 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, stratify=y, random_sta
 print(X.describe(include="category").T)
 print(X.describe())
 print(y.value_counts())
+
+# Conclusion: Use One-Hot Encoder for categories, No imputation since no na, and then compare logistic regression to random forest classifier
