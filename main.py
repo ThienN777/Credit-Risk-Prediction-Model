@@ -25,17 +25,27 @@ def LogisticRegressionModel():
 
     print("Running Logistic Regression Model..")
 
-    lr_pipe = make_pipeline(preprocessing, LogisticRegression())
+    lr_pipe = make_pipeline(preprocessing, LogisticRegression(class_weight="balanced"))
 
-    lr_result = cross_validate(lr_pipe, X_train, y_train, scoring=["recall", "precision", "f1"])
+    lr_result = cross_validate(lr_pipe, X_train, y_train, scoring=["recall", "precision", "f1", "roc_auc"])
 
-    for metric in ["recall", "precision", "f1"]:
+    for metric in ["recall", "precision", "f1", "roc_auc"]:
         print(f"{metric}: {lr_result[f'test_{metric}'].mean():.3f}")
 
+def RandomForestClassifierModel():
+
+    print("Running RandomForestClassifier Model..")
+
+    rf_pipe = make_pipeline(preprocessing, RandomForestClassifier(random_state=0, class_weight="balanced"))
+
+    rf_result = cross_validate(rf_pipe, X_train, y_train, scoring=["recall", "precision", "f1", "roc_auc"])
+
+    for metric in ["recall", "precision", "f1", "roc_auc"]:
+            print(f"{metric}: {rf_result[f'test_{metric}'].mean():.3f}")
 
 def main():
     LogisticRegressionModel()
-
+    RandomForestClassifierModel()
 
 if __name__ == "__main__":
     main()
